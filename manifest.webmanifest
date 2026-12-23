@@ -1,0 +1,19 @@
+{
+  "name": "Tad-Passerell",
+  "short_name": "Tad-Passerell",
+  "description": "Démonstration de l’application Tad-Passerell.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f2e9",
+  "theme_color": "#164a3e",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
