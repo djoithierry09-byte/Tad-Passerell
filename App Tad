@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#164a3e">
+<title>Tad-Passerell — Étape 3</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f2e9;--ink:#173e34;--muted:#617168;--line:#cdd5c7;--lime:#daed9e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif}
+header,main,footer{max-width:1000px;margin:auto;padding-left:25px;padding-right:25px}
+header{padding-top:26px;padding-bottom:26px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px}
+.brand{font-family:"Space Grotesk",sans-serif;font-size:20px;font-weight:700}.brand span{display:inline-grid;place-items:center;background:var(--ink);color:var(--lime);height:34px;width:34px;border-radius:9px;margin-right:10px}
+.status{font-size:12px;color:var(--muted)}
+main{padding-top:65px;padding-bottom:60px;animation:appear .6s both}
+.label{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:700}
+h1,h2{font-family:"Space Grotesk",sans-serif}h1{font-size:clamp(39px,7vw,68px);line-height:1.08;letter-spacing:-.055em;margin:20px 0}
+.intro{font-size:18px;color:var(--muted);line-height:1.7;max-width:650px}
+.progress{display:flex;gap:8px;margin:32px 0 45px}.progress span{height:5px;background:var(--line);flex:1}.progress .done{background:var(--ink)}.progress .current{background:#8ba94c}
+.layout{display:grid;gap:35px}
+h2{font-size:24px;letter-spacing:-.03em;margin:0 0 20px}
+ol{padding-left:23px;margin:0}li{padding-left:7px;margin-bottom:18px;line-height:1.7}
+code{background:#e5e9dc;padding:3px 7px;border-radius:4px;font-size:13px;overflow-wrap:anywhere}
+aside{border-left:1px solid var(--line);padding-left:25px}
+.file{font-family:"Space Grotesk",sans-serif;font-size:15px;margin:16px 0}
+button{background:var(--ink);color:white;border:0;border-radius:5px;padding:16px 21px;font:600 14px "DM Sans",sans-serif;cursor:pointer;transition:transform .2s,background .2s}
+button:hover{background:#286551;transform:translateY(-2px)}button:active{transform:scale(.98)}button:focus-visible{outline:3px solid #8ba94c;outline-offset:4px}
+aside p{font-size:14px;line-height:1.7;color:var(--muted)}
+.notice{margin-top:42px;padding:22px 25px;background:#e8ecdd;font-size:14px;line-height:1.7}
+.next{margin-top:28px;font-size:16px;line-height:1.7}
+footer{border-top:1px solid var(--line);padding-top:22px;padding-bottom:22px;font-size:12px;color:var(--muted)}
+#feedback{min-height:24px}
+@media(min-width:720px){.layout{grid-template-columns:1.5fr 1fr}}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span aria-hidden="true">↗</span>Tad-Passerell</div><div class="status">Préparation de la PWA</div></header>
+<main>
+<div class="label">Sauvegarde faite · Étape 3</div>
+<h1>Ajoutons le<br>manifeste.</h1>
+<p class="intro">Parfait, ta copie est en sécurité. Nous allons maintenant ajouter un petit fichier qui décrit le nom et l’affichage de ton application.</p>
+<div class="progress" aria-label="Étape 3 sur 5"><span class="done"></span><span class="done"></span><span class="current"></span><span></span><span></span></div>
+<div class="layout">
+<section aria-labelledby="instructions">
+<h2 id="instructions">Dans ton dépôt GitHub</h2>
+<ol>
+<li>Télécharge le fichier avec le bouton ci-contre.</li>
+<li>Retourne dans <strong>Tad-Passerell</strong>, puis dans l’onglet <strong>Code</strong>.</li>
+<li>Clique sur <strong>Add file → Upload files</strong>.</li>
+<li>Ajoute <code>manifest.webmanifest</code> au même niveau que <code>index.html</code>, sans le renommer.</li>
+<li>En bas de la page, clique sur <strong>Commit changes</strong> pour enregistrer.</li>
+</ol>
+</section>
+<aside aria-labelledby="download-title">
+<div class="label">Le fichier à ajouter</div>
+<h2 id="download-title" class="file">manifest.webmanifest</h2>
+<p>Un manifeste initial pour une application en français, avec un affichage autonome et les couleurs de Tad-Passerell.</p>
+<button id="download" type="button">Télécharger le manifeste ↓</button>
+<p id="feedback" role="status" aria-live="polite"></p>
+<p>Les chemins sont relatifs : ce fichier doit rester à côté de ta page d’accueil.</p>
+</aside>
+</div>
+<div class="notice"><strong>Une étape à la fois.</strong> Ne remplace pas ton <code>index.html</code> par ce guide. À cette étape, le manifeste n’est pas encore relié au site et ne contient pas encore les icônes : l’application n’est donc pas encore prête à être installée. Nous ajouterons ensuite les icônes, le lien dans ta page et le service worker.</div>
+<p class="next">Une fois le fichier visible dans ton dépôt, réponds : <strong>« Manifeste ajouté »</strong>.</p>
+</main>
+<footer>Mode démonstration uniquement · Aucun transfert réel ni collecte de codes secrets.</footer>
+<script>
+document.getElementById('download').addEventListener('click',()=>{
+const manifest={
+name:"Tad-Passerell",
+short_name:"Tad-Passerell",
+description:"Démonstration de l’application Tad-Passerell.",
+lang:"fr",
+start_url:"./",
+scope:"./",
+display:"standalone",
+background_color:"#f5f2e9",
+theme_color:"#164a3e"
+};
+const url=URL.createObjectURL(new Blob([JSON.stringify(manifest,null,2)],{type:"application/manifest+json"}));
+const link=document.createElement('a');
+link.href=url;link.download="manifest.webmanifest";
+document.body.appendChild(link);link.click();link.remove();
+setTimeout(()=>URL.revokeObjectURL(url),10000);
+document.getElementById('feedback').textContent="Téléchargement demandé. Vérifie ton dossier de téléchargements, puis ajoute le fichier sur GitHub.";
+});
+</script>
+</body>
+</html>
