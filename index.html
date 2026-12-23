@@ -1,0 +1,421 @@
+ <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f35">
+  <title>Passerelle — Première application</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- 2. CSS : définit les couleurs, la présentation et l’adaptation au téléphone. -->
+  <style>
+    :root {
+      --fond: #f5f5ed;
+      --vert: #173f35;
+      --citron: #d9ed93;
+      --gris: #718077;
+      --bordure: #dfe4d8;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--fond);
+      color: var(--vert);
+      font-family: "DM Sans", sans-serif;
+    }
+    header {
+      padding: 23px 6%;
+      border-bottom: 1px solid var(--bordure);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .marque, h1, h2, .solde {
+      font-family: "Space Grotesk", sans-serif;
+    }
+    .marque {
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+    .marque span { color: #769b36; }
+    .badge {
+      background: var(--citron);
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    main { max-width: 1050px; margin: auto; padding: 42px 6%; }
+    .petit-titre {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gris);
+    }
+    h1 {
+      font-size: clamp(36px, 6vw, 58px);
+      font-weight: 500;
+      letter-spacing: -2px;
+      line-height: 1.08;
+      margin: 17px 0;
+    }
+    .introduction { color: var(--gris); font-size: 14px; line-height: 1.8; }
+    .contenu {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 36px;
+      align-items: start;
+      margin-top: 30px;
+    }
+    .portefeuille {
+      background: var(--vert);
+      color: white;
+      border-radius: 16px;
+      padding: 27px;
+      position: relative;
+      overflow: hidden;
+    }
+    .portefeuille::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border: 25px solid #ffffff07;
+      border-radius: 50%;
+      right: -70px;
+      top: -50px;
+      pointer-events: none;
+    }
+    .portefeuille p { color: #c3d5c7; font-size: 12px; }
+    .solde { font-size: 40px; letter-spacing: -1px; margin: 21px 0; }
+    .solde small { font-size: 14px; color: var(--citron); }
+    .information {
+      color: var(--gris);
+      font-size: 12px;
+      line-height: 1.8;
+      margin-top: 20px;
+    }
+    .reseaux {
+      display: flex;
+      gap: 10px;
+      border-top: 1px solid var(--bordure);
+      padding-top: 18px;
+      margin-top: 22px;
+    }
+    .reseaux span {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 6px;
+    }
+    .mtn { background: #ffdb35; color: #263226; }
+    .moov { background: #e2ebfa; color: #2855a0; }
+    .celtiis { background: #dceee5; color: #17674f; }
+    form {
+      background: white;
+      border: 1px solid var(--bordure);
+      border-radius: 16px;
+      padding: 27px;
+    }
+    h2 { font-size: 23px; letter-spacing: -.7px; margin: 0 0 23px; font-weight: 500; }
+    .ligne { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+    .champ { margin-bottom: 20px; }
+    input, select, button { font: inherit; }
+    input, select {
+      width: 100%;
+      min-width: 0;
+      padding: 12px;
+      border: 1px solid var(--bordure);
+      border-radius: 7px;
+      background: white;
+      color: var(--vert);
+      font-size: 13px;
+    }
+    .aide { font-size: 10px; color: var(--gris); line-height: 1.6; margin-top: 7px; }
+    button {
+      width: 100%;
+      padding: 14px 16px;
+      border: 0;
+      border-radius: 7px;
+      background: var(--vert);
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      transition: background .2s, transform .2s;
+    }
+    button:hover { background: #2b604a; transform: translateY(-2px); }
+    button:active { transform: translateY(1px); }
+    :focus-visible { outline: 3px solid #e68557; outline-offset: 3px; }
+    .historique { margin-top: 38px; }
+    .historique h2 { margin-bottom: 15px; }
+    .operation {
+      padding: 16px 0;
+      border-top: 1px solid var(--bordure);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+    .operation strong { display: block; }
+    .operation span { color: var(--gris); }
+    #message { font-size: 12px; line-height: 1.7; margin-bottom: 0; }
+    footer {
+      border-top: 1px solid var(--bordure);
+      padding-top: 18px;
+      margin-top: 30px;
+      color: var(--gris);
+      font-size: 10px;
+      line-height: 1.7;
+    }
+    dialog {
+      width: calc(100% - 32px);
+      max-width: 390px;
+      padding: 28px;
+      background: white;
+      color: var(--vert);
+      border: 1px solid var(--bordure);
+      border-radius: 16px;
+    }
+    dialog::backdrop { background: #173f3570; backdrop-filter: blur(4px); }
+    dialog p { font-size: 13px; line-height: 1.8; }
+    .actions { display: flex; gap: 10px; margin-top: 20px; }
+    .secondaire { background: #edf0e5; color: var(--vert); }
+    .secondaire:hover { background: var(--citron); }
+    .apparition { animation: apparition .6s both; }
+    form.apparition { animation-delay: .15s; }
+    @keyframes apparition {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 650px) {
+      .contenu { grid-template-columns: 1fr; gap: 25px; }
+      main { padding-top: 30px; }
+      form { padding: 23px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 3. HTML : les éléments visibles de ton application. -->
+  <header>
+    <div class="marque">↗ passerelle<span>.</span></div>
+    <span class="badge">DÉMONSTRATION</span>
+  </header>
+
+  <main>
+    <div class="petit-titre">Bénin · Première version</div>
+    <h1>Trois réseaux.<br>Un seul espace.</h1>
+    <p class="introduction">
+      Ta première application : un solde fictif, un formulaire et un historique.
+    </p>
+
+    <div class="contenu">
+      <section class="apparition" aria-label="Présentation et solde">
+        <div class="portefeuille">
+          <p>Solde disponible pour les tests</p>
+          <div class="solde"><span id="solde">50 000</span> <small>FCFA</small></div>
+          <p>Aucun argent réel connecté.</p>
+        </div>
+
+        <div class="reseaux" aria-label="Réseaux envisagés">
+          <span class="mtn">MTN</span>
+          <span class="moov">Moov</span>
+          <span class="celtiis">Celtiis</span>
+        </div>
+
+        <p class="information">
+          Cette version simule les transferts. Aucun opérateur n’est contacté.
+          Les paiements réels nécessiteront un système sécurisé, des accords
+          officiels et les autorisations appropriées.
+        </p>
+      </section>
+
+      <form id="formulaire" class="apparition">
+        <h2>Simuler un transfert ↗</h2>
+
+        <div class="ligne">
+          <div class="champ">
+            <label for="depart">Réseau de départ</label>
+            <select id="depart">
+              <option>MTN</option>
+              <option>Moov</option>
+              <option>Celtiis</option>
+            </select>
+          </div>
+
+          <div class="champ">
+            <label for="arrivee">Réseau destinataire</label>
+            <select id="arrivee">
+              <option>Moov</option>
+              <option>MTN</option>
+              <option>Celtiis</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="champ">
+          <label for="telephone">Numéro fictif du bénéficiaire</label>
+          <input
+            id="telephone"
+            type="tel"
+            inputmode="tel"
+            autocomplete="off"
+            placeholder="01 00 00 00 00"
+            required
+            aria-describedby="aide-telephone"
+          >
+          <div id="aide-telephone" class="aide">
+            10 chiffres commençant par 01. Utilise uniquement des données fictives.
+          </div>
+        </div>
+
+        <div class="champ">
+          <label for="montant">Montant en FCFA, hors frais</label>
+          <input id="montant" type="number" min="100" max="50000" step="1" value="5000" required>
+          <div class="aide">Les frais du futur service ne sont pas encore définis.</div>
+        </div>
+
+        <button type="submit">
+          Vérifier la simulation <span aria-hidden="true">→</span>
+        </button>
+        <p id="message" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <section class="historique" aria-labelledby="titre-historique">
+      <h2 id="titre-historique">Tes dernières simulations</h2>
+      <div id="historique">
+        <p class="information">Aucune opération pour le moment.</p>
+      </div>
+    </section>
+
+    <footer>
+      Prototype Web adapté aux téléphones, pas encore une application native Android ou iPhone.
+      Les données restent uniquement dans cet onglet et disparaissent au rechargement.
+      Aucun partenariat opérateur annoncé.
+    </footer>
+  </main>
+
+  <dialog id="confirmation" aria-labelledby="titre-confirmation">
+    <div class="petit-titre">Aucun paiement réel</div>
+    <h2 id="titre-confirmation">Vérifie les détails.</h2>
+    <p id="recapitulatif"></p>
+    <div class="actions">
+      <button type="button" class="secondaire" id="annuler">Modifier</button>
+      <button type="button" id="confirmer">Simuler →</button>
+    </div>
+  </dialog>
+
+  <!-- 4. JAVASCRIPT : rend le formulaire et le solde interactifs. -->
+  <script>
+    const element = id => document.getElementById(id);
+    const afficherMontant = montant =>
+      new Intl.NumberFormat("fr-FR").format(montant);
+
+    let solde = 50000;
+    let operationEnAttente = null;
+    let nombreOperations = 0;
+
+    // Vérifier les données avant d’ouvrir le récapitulatif.
+    element("formulaire").addEventListener("submit", function (evenement) {
+      evenement.preventDefault();
+
+      const telephone = element("telephone").value.replace(/\D/g, "");
+      const montant = Number(element("montant").value);
+
+      if (!/^01\d{8}$/.test(telephone)) {
+        element("telephone").setCustomValidity(
+          "Saisis un numéro fictif de 10 chiffres commençant par 01."
+        );
+        element("telephone").reportValidity();
+        return;
+      }
+
+      if (montant > solde) {
+        element("message").textContent =
+          "Solde fictif insuffisant. Choisis un montant inférieur.";
+        return;
+      }
+
+      operationEnAttente = {
+        depart: element("depart").value,
+        arrivee: element("arrivee").value,
+        telephone: telephone.match(/.{2}/g).join(" "),
+        montant: montant
+      };
+
+      element("recapitulatif").textContent =
+        operationEnAttente.depart + " → " + operationEnAttente.arrivee +
+        " · Numéro fictif : +229 " + operationEnAttente.telephone +
+        " · Montant hors frais : " + afficherMontant(montant) + " FCFA.";
+
+      element("confirmation").showModal();
+    });
+
+    // Effacer l’erreur de validation lorsque le numéro est modifié.
+    element("telephone").addEventListener("input", function () {
+      this.setCustomValidity("");
+      element("message").textContent = "";
+    });
+
+    element("montant").addEventListener("input", function () {
+      element("message").textContent = "";
+    });
+
+    // Annuler la simulation.
+    element("annuler").addEventListener("click", function () {
+      operationEnAttente = null;
+      element("confirmation").close();
+    });
+
+    element("confirmation").addEventListener("cancel", function () {
+      operationEnAttente = null;
+    });
+
+    // Confirmer : modifier uniquement le solde fictif et l’historique.
+    element("confirmer").addEventListener("click", function () {
+      if (!operationEnAttente) return;
+
+      const operation = operationEnAttente;
+      operationEnAttente = null;
+
+      solde -= operation.montant;
+      element("solde").textContent = afficherMontant(solde);
+
+      if (nombreOperations === 0) {
+        element("historique").replaceChildren();
+      }
+      nombreOperations++;
+
+      const ligne = document.createElement("div");
+      ligne.className = "operation";
+
+      const titre = document.createElement("strong");
+      titre.textContent =
+        operation.depart + " → " + operation.arrivee +
+        " · " + afficherMontant(operation.montant) + " FCFA";
+
+      const details = document.createElement("span");
+      details.textContent =
+        "+229 " + operation.telephone +
+        " · Simulation uniquement · " +
+        new Date().toLocaleTimeString("fr-FR", {
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+
+      ligne.append(titre, details);
+      element("historique").prepend(ligne);
+
+      element("confirmation").close();
+      element("message").textContent =
+        "Simulation enregistrée. Aucun argent réel n’a été envoyé.";
+        
